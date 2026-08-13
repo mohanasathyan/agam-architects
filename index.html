@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+
+    <!--
+      ==========================================================================
+      METADATA
+      --------------------------------------------------------------------------
+      The marker below is replaced at build time (and in dev) by the Vite plugin
+      in vite.config.ts, using the values in src/config/site.config.ts:
+
+        title · description · robots · canonical · theme-color
+        Open Graph · Twitter · image-CDN preconnect · hero preload
+
+      It is baked into the static HTML because social scrapers do not run
+      JavaScript — without this, every shared link would preview raw {{TOKENS}}.
+      At runtime the <Seo /> component then keeps the same tags per-route.
+
+      You never edit this file when cloning. Edit site.config.ts.
+      ==========================================================================
+    -->
+    <!-- SEO:INJECT -->
+
+    <!-- Favicons — replace the files in /public, keep the filenames -->
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="manifest" href="/site.webmanifest" />
+
+    <!--
+      Fonts. Preconnect first, then load the stylesheet without blocking render:
+      `media="print"` makes the browser fetch it at low priority and skip
+      applying it, and the onload handler promotes it once it has arrived.
+      `display=swap` means text is readable throughout.
+    -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Inter:wght@300;400;500;600&display=swap"
+      media="print"
+      onload="this.media='all'"
+    />
+    <noscript>
+      <link
+        rel="stylesheet"
+        href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Inter:wght@300;400;500;600&display=swap"
+      />
+    </noscript>
+
+    <!--
+      Critical shell styles. Painted before the app bundle evaluates so the very
+      first frame already shows the brand canvas colour instead of a white flash.
+    -->
+    <style>
+      html {
+        background-color: #faf8f5;
+        -webkit-text-size-adjust: 100%;
+      }
+      #root {
+        min-height: 100svh;
+      }
+      /* Boot splash — removed by the app on first paint */
+      .boot-splash {
+        position: fixed;
+        inset: 0;
+        display: grid;
+        place-items: center;
+        background: #faf8f5;
+        z-index: 9999;
+        transition: opacity 0.5s ease;
+      }
+      .boot-splash__mark {
+        width: 34px;
+        height: 34px;
+        border-radius: 999px;
+        border: 1px solid #ececec;
+        border-top-color: #b8860b;
+        animation: boot-spin 0.9s linear infinite;
+      }
+      @keyframes boot-spin {
+        to {
+          transform: rotate(360deg);
+        }
+      }
+      /*
+        CSS-ONLY DEAD-MAN'S SWITCH.
+
+        The React error boundary retires this splash the moment a render throws,
+        which covers every failure inside the app. It cannot cover the failure
+        that happens BEFORE the app: a bundle that 404s after a redeploy, a
+        parse error, a blocked script, a network that dies mid-download. In
+        those cases no JavaScript of ours ever runs, and without this the
+        visitor watches a spinner turn forever.
+
+        So the escape hatch is pure CSS and needs nothing to be working. It is
+        laid out absolutely so the reserved space cannot nudge the spinner
+        while it is hidden, and the whole splash — message included — is removed
+        by `ThemeProvider` the instant the app does mount, so a merely slow
+        connection never leaves it stranded on a healthy page.
+      */
+      .boot-splash__fallback {
+        position: absolute;
+        left: 50%;
+        bottom: 22%;
+        transform: translateX(-50%);
+        width: min(30rem, calc(100% - 3rem));
+        margin: 0;
+        text-align: center;
+        font-family: system-ui, -apple-system, 'Segoe UI', sans-serif;
+        font-size: 0.9rem;
+        line-height: 1.7;
+        color: #666666;
+        opacity: 0;
+        visibility: hidden;
+        animation: boot-fallback-in 0.4s ease 10s forwards;
+      }
+      .boot-splash__fallback a {
+        color: #8a6508;
+      }
+      @keyframes boot-fallback-in {
+        to {
+          opacity: 1;
+          visibility: visible;
+        }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .boot-splash__mark {
+          animation: none;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div id="root">
+      <div class="boot-splash" id="boot-splash">
+        <div class="boot-splash__mark" aria-hidden="true"></div>
+        <!--
+          Copy injected at build time from src/config/shell.config.ts, for the
+          same reason as the metadata above: cloning the template must never
+          mean editing this file. See `shellHtmlPlugin` in vite.config.ts.
+        -->
+        <p class="boot-splash__fallback"><!-- SHELL:BOOT_FALLBACK --></p>
+      </div>
+    </div>
+
+    <noscript>
+      <div style="padding: 3rem; font-family: system-ui, sans-serif; color: #222">
+        <p><!-- SHELL:NOSCRIPT --></p>
+      </div>
+    </noscript>
+
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

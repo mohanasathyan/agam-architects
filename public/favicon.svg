@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" role="img" aria-label="Agam Architects &amp; Interiors">
+  <title>Agam Architects &amp; Interiors</title>
+  <!--
+    FAVICON — the same doorway mark as /logo-mark.svg, set on the brand's dark
+    ground so it holds up as a 16px browser-tab icon. Keep the filename:
+    index.html and site.webmanifest both point at it.
+    Colours are the config defaults: #1A1917 contrast, #B8860B accent.
+  -->
+  <rect width="64" height="64" rx="4" fill="#1A1917" />
+  <rect x="5.5" y="5.5" width="53" height="53" rx="2" fill="none" stroke="#B8860B" stroke-opacity="0.55" />
+
+  <!-- viewBox 0 0 96 132 mark, scaled to 0.35 and centred: 33.6 × 46.2 -->
+  <g transform="translate(15.2 8.9) scale(0.35)" fill="#B8860B" fill-rule="evenodd">
+    <path d="M39 2 H59 V22 H39 Z M42.5 5.5 H55.5 V18.5 H42.5 Z" />
+    <path d="M2 28 H94 V130 H2 Z M10 36 H86 V122 H10 Z" />
+    <path d="M15 41 H81 V117 H15 Z M18.5 44.5 H77.5 V113.5 H18.5 Z" />
+    <path d="M39 51 H59 V107 H39 Z M43 55 H55 V103 H43 Z" />
+  </g>
+</svg>
